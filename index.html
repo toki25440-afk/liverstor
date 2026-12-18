@@ -1,1 +1,143 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liver stor | متجر الألعاب</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101014;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px;background:#19191e;border-bottom:1px solid #b99142;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#e7bd63}
+button{cursor:pointer;border:0;border-radius:10px;padding:12px;background:#c49a46;color:#17130b;font-weight:bold}
+.hero{text-align:center;padding:40px 15px;background:linear-gradient(140deg,#292017,#101014)}
+.hero h1{color:#edc66c;font-size:32px}
+.hero p{color:#ccc;line-height:1.8}
+.container{padding:20px;max-width:750px;margin:auto}
+h2{color:#e7bd63}
+.games{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.game{background:#202027;border:1px solid #51432b;border-radius:14px;padding:20px;text-align:center}
+.game .emoji{font-size:42px}
+.game h3{margin:12px 0;color:#edc66c}
+.game p{color:#bbb;font-size:13px}
+form{background:#202027;padding:18px;border-radius:15px;border:1px solid #51432b}
+label{display:block;margin:15px 0 7px;color:#e7bd63}
+input,select{width:100%;padding:13px;border-radius:9px;border:1px solid #555;background:#111116;color:white;font-size:15px}
+.submit{width:100%;margin-top:20px;font-size:17px}
+.note{font-size:12px;color:#aaa;line-height:1.8}
+footer{text-align:center;padding:25px;color:#aaa;border-top:1px solid #51432b;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">✦ LIVER STOR</div>
+<button onclick="changeLang()" id="lang">English</button>
+</header>
+
+<section class="hero">
+<h1 id="welcome">مرحباً بك في Liver stor</h1>
+<p id="intro">متجرك لشحن الألعاب والتطبيقات بسهولة وأمان.</p>
+<button onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})" id="start">ابدأ الشحن</button>
+</section>
+
+<main class="container">
+<h2 id="gamesTitle">🎮 ألعابنا</h2>
+<div class="games">
+<div class="game">
+<div class="emoji">🔥</div>
+<h3>Free Fire</h3>
+<p id="ff">جواهر فري فاير</p>
+</div>
+<div class="game">
+<div class="emoji">🎯</div>
+<h3>PUBG Mobile</h3>
+<p id="pubg">شدات ببجي موبايل</p>
+</div>
+<div class="game">
+<div class="emoji">⚔️</div>
+<h3>Call of Duty</h3>
+<p id="cod">نقاط كول أوف ديوتي</p>
+</div>
+<div class="game">
+<div class="emoji">💎</div>
+<h3>Game Cards</h3>
+<p id="cards">بطاقات الألعاب</p>
+</div>
+</div>
+
+<h2 id="orderTitle">🛒 اطلب شحنتك</h2>
+<form id="order">
+<label id="gameLabel">اختر اللعبة</label>
+<select id="game" required>
+<option value="Free Fire">Free Fire</option>
+<option value="PUBG Mobile">PUBG Mobile</option>
+<option value="Call of Duty">Call of Duty</option>
+</select>
+
+<label id="idLabel">رقم اللاعب (Player ID)</label>
+<input id="player" required placeholder="أدخل رقم اللاعب">
+
+<label id="amountLabel">اختر الباقة</label>
+<select id="amount">
+<option>110 جواهر / باقة تجريبية</option>
+<option>231 جوهرة / باقة تجريبية</option>
+<option>583 جوهرة / باقة تجريبية</option>
+<option>باقة أخرى - حددها مع الدعم</option>
+</select>
+
+<label id="payLabel">طريقة الدفع</label>
+<select id="payment">
+<option>بنكك - Bankak</option>
+<option>محفظة إلكترونية</option>
+<option>طريقة دفع أخرى</option>
+</select>
+
+<label id="phoneLabel">رقم التواصل</label>
+<input id="phone" type="tel" required placeholder="رقم هاتفك">
+
+<button class="submit" type="submit" id="send">إرسال طلب الشحن</button>
+<p class="note" id="disclaimer">الأسعار والتوفر قيد الإعداد. لا تحول أي مبلغ قبل تأكيد الطلب من الإدارة.</p>
+</form>
+</main>
+
+<footer>
+<div class="logo">LIVER STOR</div>
+<p>© 2026 Liver stor - All Rights Reserved</p>
+</footer>
+
+<script>
+let english=false;
+function changeLang(){
+ english=!english;
+ document.documentElement.lang=english?'en':'ar';
+ document.documentElement.dir=english?'ltr':'rtl';
+ const words={
+ lang:['English','العربية'],
+ welcome:['مرحباً بك في Liver stor','Welcome to Liver stor'],
+ intro:['متجرك لشحن الألعاب والتطبيقات بسهولة وأمان.','Your gaming top-up store.'],
+ start:['ابدأ الشحن','Start Shopping'],
+ gamesTitle:['🎮 ألعابنا','🎮 Our Games'],
+ ff:['جواهر فري فاير','Free Fire Diamonds'],
+ pubg:['شدات ببجي موبايل','PUBG UC'],
+ cod:['نقاط كول أوف ديوتي','Call of Duty Points'],
+ cards:['بطاقات الألعاب','Game Cards'],
+ orderTitle:['🛒 اطلب شحنتك','🛒 Place Your Order'],
+ gameLabel:['اختر اللعبة','Choose Game'],
+ idLabel:['رقم اللاعب (Player ID)','Player ID'],
+ amountLabel:['اختر الباقة','Choose Package'],
+ payLabel:['طريقة الدفع','Payment Method'],
+ phoneLabel:['رقم التواصل','Phone Number'],
+ send:['إرسال طلب الشحن','Submit Order'],
+ disclaimer:['الأسعار والتوفر قيد الإعداد. لا تحول أي مبلغ قبل تأكيد الطلب من الإدارة.','Prices and availability are being prepared. Do not pay before confirmation.']
+ };
+ for(let id in words)document.getElementById(id).textContent=words[id][english?1:0];
+}
+document.getElementById('order').addEventListener('submit',function(e){
+ e.preventDefault();
+ alert('تم تجهيز طلبك تجريبياً. هذه النسخة لا ترسل الطلب إلى الإدارة بعد. انتظر تفعيل نظام الطلبات.');
+});
+</script>
+</body>
+</html>
+
